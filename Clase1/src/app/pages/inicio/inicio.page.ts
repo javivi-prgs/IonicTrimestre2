@@ -12,8 +12,8 @@ import {
 } from '@ionic/angular';
 import {ApiOnePieceResponse, Datos} from "../../interfaz/onePiece.model";
 import {OnepieceService} from "../../services/onepiece-service";
-import {timeout} from "rxjs";
-import module
+
+
 
 @Component({
   selector: 'app-inicio',
