@@ -1,9 +1,32 @@
-<ion-header class="ion-text-center">
-<ion-toolbar color="primary">
- <img src="assets/one-piece-logo-png.png">
-</ion-toolbar>
+<ion-header >
+  <ion-toolbar color="primary" class="ion-text-center">
+    <img src="assets/one-piece-logo-png.png">
+  </ion-toolbar>
 </ion-header>
-
 <ion-content >
+  <ion-refresher slot="fixed" (ionRefresh)="doRefresh($event)" )>
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  @if (seasons().length === 0){
+    <h4 class="ion-text-center ion-color-primary" >Arrastre hacia abajo para recargar</h4>
+  } @else if (items().lenght> 0 && skeleton()) {
+    <ion-list>
+      @for (i of seasons(); track $index){
+        <ion-item>
+          <ion-label color="primary" slot="start">
+          {{i.allSeasons}}
+          </ion-label>
+        </ion-item>
+      }
+    </ion-list>
+  } @else if (seasons().length>0 && !skeleton()){
+    @for (i of items(); track $index){
+      <ion-item>
+        <ion-skeleton-text [animated]="true"></ion-skeleton-text>
+      </ion-item>
+    }
+  }
+
 
 </ion-content>
